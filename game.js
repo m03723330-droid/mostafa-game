@@ -1,4 +1,4 @@
-import * as THREE from './three.module.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
 import {buildWorld,collide,WEAPONS,WLIST,SIZE} from './world.js';
 const $=id=>document.getElementById(id);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
