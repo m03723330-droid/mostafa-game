@@ -1,12 +1,14 @@
 import http from 'http';import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
 import {WebSocketServer} from 'ws';
+import assets from './assets.js';
 import {buildWorld,collide,blocked,WEAPONS,SIZE} from './world.js';
 const dir=path.dirname(fileURLToPath(import.meta.url));
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.png':'image/png','.svg':'image/svg+xml','.webmanifest':'application/manifest+json'};
 const server=http.createServer((req,res)=>{
   let u=decodeURIComponent(req.url.split('?')[0]);if(u==='/')u='/index.html';
+  if(assets[u.slice(1)]){res.writeHead(200,{'Content-Type':u.endsWith('.jpg')?'image/jpeg':'image/png','Cache-Control':'public,max-age=3600'});return res.end(Buffer.from(assets[u.slice(1)],'base64'))}
   const f=path.normalize(path.join(dir,u));
-  if(!f.startsWith(dir)||/server\.js$|package|render\.yaml|node_modules|\.git/.test(u)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end('not found')}
+  if(!f.startsWith(dir)||/server\.js$|package|assets\.js|render\.yaml|node_modules|\.git/.test(u)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end('not found')}
   res.writeHead(200,{'Content-Type':types[path.extname(f)]||'application/octet-stream','Cache-Control':'no-cache'});
   fs.createReadStream(f).pipe(res);
 });
