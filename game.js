@@ -14,19 +14,19 @@ const touch=matchMedia('(pointer:coarse)').matches;
 // ---------- scene ----------
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.85;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 document.body.prepend(renderer.domElement);
 const QUAL=localStorage.getItem('mq')||(matchMedia('(pointer:coarse)').matches?'low':'high');
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xe8a070);scene.fog=new THREE.Fog(0xe0a070,60,230);
+scene.background=new THREE.Color(0xe8a070);scene.fog=new THREE.Fog(0xc9b09a,90,320);
 const cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.1,400);
 addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
 scene.add(new THREE.HemisphereLight(0xcfe0ff,0x8a6a50,.7));
 const sun=new THREE.DirectionalLight(0xffb070,3.4);sun.position.set(-60,45,-40);sun.castShadow=true;
 sun.shadow.mapSize.set(QUAL==='high'?2048:1024,QUAL==='high'?2048:1024);const sc=sun.shadow.camera;sc.left=-50;sc.right=50;sc.top=50;sc.bottom=-50;sc.near=1;sc.far=200;sun.shadow.bias=-.0005;sun.shadow.normalBias=.05;
 scene.add(sun);scene.add(sun.target);
-new HDRLoader().load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_02_1k.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.environment=t;scene.environmentIntensity=.8;scene.fog.color.set(0xd9a27a)});
+new HDRLoader().load('https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_02_1k.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;scene.environment=t;scene.environmentIntensity=.8;scene.fog.color.set(0xc9b09a)});
 const TL=new THREE.TextureLoader();
 function tex(url,srgb,rep=1){const t=TL.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t}
 const PH='https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/';
@@ -285,7 +285,7 @@ function frame(now){
   for(const m of mixers)m.update(dt);updFx(dt);if(composer)composer.render();else renderer.render(scene,cam);
 }
 let mine=null,composer=null;
-if(QUAL==='high'){composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.55,.6,.82));composer.addPass(new OutputPass());addEventListener('resize',()=>composer.setSize(innerWidth,innerHeight))}
+if(QUAL==='high'){composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,cam));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.22,.4,1.05));composer.addPass(new OutputPass());addEventListener('resize',()=>composer.setSize(innerWidth,innerHeight))}
 function animLegs(g,mv,now){const l=g.userData.legs;if(g.userData.mixer){g.userData.play(mv?'Run':'Idle');return}const a=mv?Math.sin(now/110)*.7:0;l[0].rotation.x=a;l[1].rotation.x=-a}
 // ---------- menu ----------
 import('./assets.js').then(a=>{$('menu').style.backgroundImage='linear-gradient(#0008,#000c),url(data:image/jpeg;base64,'+a.default['cover.jpg']+')';$('menu').style.backgroundSize='cover'}).catch(()=>{});
