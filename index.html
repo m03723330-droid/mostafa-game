@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120d0a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>MOSTAFA</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#120d0a;color:#fff;font-family:system-ui,Segoe UI,Tahoma,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;position:fixed;inset:0}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ background:radial-gradient(ellipse at 50% 30%,#6b3a1d 0%,#2a150b 55%,#0c0705 100%);z-index:10;text-align:center;padding:16px;
+ background-size:cover;background-position:center}
+#menu.cover{background-image:linear-gradient(#0008,#000c),url(cover.jpg)}
+h1{font-size:clamp(44px,12vw,96px);letter-spacing:.15em;margin:0;text-shadow:0 0 30px #ff7a1a;font-family:Impact,Arial Black,sans-serif;direction:ltr}
+input{font-size:18px;padding:12px 14px;border-radius:10px;border:2px solid #ff7a1a88;background:#000a;color:#fff;width:min(300px,80vw);text-align:center}
+button{font-size:22px;padding:14px 40px;border-radius:12px;border:0;background:#ff7a1a;color:#fff;font-weight:700}
+#hint{opacity:.75;font-size:13px;max-width:420px;line-height:1.6}
+#hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:5}
+#hp{position:absolute;left:12px;top:12px;width:180px;height:16px;background:#0008;border:2px solid #fff6;border-radius:8px;overflow:hidden}
+#hpf{height:100%;width:100%;background:linear-gradient(90deg,#c62828,#43a047)}
+#ammo{position:absolute;right:14px;bottom:14px;font-size:26px;text-shadow:0 0 6px #000;direction:ltr}
+#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border:2px solid #fff9;border-radius:50%}
+#feed{position:absolute;right:12px;top:12px;font-size:13px;text-align:right;text-shadow:0 0 4px #000}
+#score{position:absolute;left:12px;top:40px;font-size:13px;text-shadow:0 0 4px #000;line-height:1.5}
+#dead{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#800a;font-size:34px}
+#flash{position:absolute;inset:0;background:radial-gradient(#0000 40%,#c00a);opacity:0;transition:opacity .25s}
+.tb{position:fixed;z-index:6;width:64px;height:64px;border-radius:50%;background:#fff3;border:2px solid #fff6;color:#fff;font-size:14px;display:none;align-items:center;justify-content:center;padding:0}
+#joy{position:fixed;left:24px;bottom:24px;width:130px;height:130px;border-radius:50%;background:#fff2;border:2px solid #fff5;z-index:6;display:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:#fff6}
+</style></head><body>
+<div id="menu"><h1>MOSTAFA</h1>
+<input id="name" placeholder="اسمك" maxlength="14" value="Mostafa">
+<input id="room" placeholder="كود الغرفة" maxlength="12" value="MOSTAFA">
+<button id="play">Play ▶ العب</button>
+<div id="hint">ادخل نفس كود الغرفة مع أصحابك. كمبيوتر: WASD + ماوس، 1-4 أسلحة، R تعبئة، C تخفي، مسافة نط.<br>موبايل: دراع الشمال للحركة، اسحب يمين للكاميرا. دراع بسلك مدعوم.</div></div>
+<div id="hud"><div id="hp"><div id="hpf"></div></div><div id="score"></div><div id="feed"></div><div id="cross"></div><div id="ammo"></div><div id="flash"></div><div id="dead">اتضربت... هترجع بعد ثواني</div></div>
+<div id="joy"><div id="knob"></div></div>
+<button class="tb" id="bFire" style="right:24px;bottom:110px;width:84px;height:84px;background:#d32f2f88">نار</button>
+<button class="tb" id="bRel" style="right:120px;bottom:40px">تعبئة</button>
+<button class="tb" id="bCrouch" style="right:24px;bottom:200px">اتخفى</button>
+<button class="tb" id="bJump" style="right:120px;bottom:130px">نط</button>
+<button class="tb" id="bWpn" style="right:200px;bottom:90px">سلاح</button>
+<script type="module" src="game.js"></script></body></html>
