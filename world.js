@@ -2,15 +2,15 @@
 function rng(seed){let s=seed;return()=>((s=(s*1664525+1013904223)%4294967296)/4294967296)}
 export const SIZE=120; // city is 240 x 240
 export function buildWorld(){
-  const r=rng(7), boxes=[], cars=[], bags=[], mosque={x:-30,z:-30};
+  const r=rng(7), boxes=[], cars=[], bags=[], plaza={x:-30,z:-30};
   // blocks of buildings on a street grid (streets stay open along x/z = multiples of 40)
   for(let gx=-2;gx<=1;gx++)for(let gz=-2;gz<=1;gz++){
     const cx=gx*40+20, cz=gz*40+20;
-    if(Math.abs(cx-mosque.x)<14&&Math.abs(cz-mosque.z)<14)continue;
+    if(Math.abs(cx-plaza.x)<14&&Math.abs(cz-plaza.z)<14)continue;
     const w=14+r()*8,d=14+r()*8,h=8+r()*16;
     boxes.push({x:cx,z:cz,w,d,h,type:'building',hue:r()});
   }
-  boxes.push({x:mosque.x,z:mosque.z,w:16,d:16,h:9,type:'mosque'});
+  boxes.push({x:plaza.x,z:plaza.z,w:16,d:16,h:12,type:'building',hue:.5});
   for(let i=0;i<18;i++){ // burnt cars
     const horiz=r()<.5, line=(Math.floor(r()*5)-2)*40, t=(r()*2-1)*100;
     cars.push({x:horiz?t:line+4,z:horiz?line+4:t,ry:r()*Math.PI,w:2,d:4.4,h:1.5});
@@ -19,8 +19,12 @@ export function buildWorld(){
     const horiz=r()<.5, line=(Math.floor(r()*5)-2)*40, t=(r()*2-1)*100;
     bags.push({x:horiz?t:line-3,z:horiz?line-3:t,w:horiz?5:1.4,d:horiz?1.4:5,h:1.1});
   }
-  const solid=[...boxes,...cars.map(c=>({x:c.x,z:c.z,w:c.w,d:c.d,h:c.h})),...bags];
-  return {boxes,cars,bags,mosque,solid};
+  const barriers=[],crates=[],tyres=[];
+  for(let i=0;i<14;i++){const horiz=r()<.5,line=(Math.floor(r()*5)-2)*40,t=(r()*2-1)*100;barriers.push({x:horiz?t:line+(r()<.5?-2.5:2.5),z:horiz?line+(r()<.5?-2.5:2.5):t,ry:horiz?0:Math.PI/2,w:horiz?3.2:.9,d:horiz?.9:3.2,h:1.6})}
+  for(let i=0;i<10;i++){const horiz=r()<.5,line=(Math.floor(r()*5)-2)*40,t=(r()*2-1)*100;crates.push({x:horiz?t:line+(r()<.5?-3.5:3.5),z:horiz?line+(r()<.5?-3.5:3.5):t,ry:r()*Math.PI,w:1.1,d:1.1,h:1.1})}
+  for(let i=0;i<10;i++){const c=cars[i];tyres.push({x:c.x+2,z:c.z+2.5,ry:r()*6})}
+  const solid=[...boxes,...barriers,...crates,...cars.map(c=>({x:c.x,z:c.z,w:c.w,d:c.d,h:c.h})),...bags];
+  return {boxes,cars,bags,plaza,solid,barriers,crates,tyres};
 }
 // push a circle (x,z,rad) out of every solid box
 export function collide(world,p,rad=.5){
